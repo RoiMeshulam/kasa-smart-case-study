@@ -1,0 +1,73 @@
+<svg viewBox="0 0 960 560" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>Kasa Smart real-time architecture</title>
+<desc>User app and machine kiosk app connect via REST and Socket.io to a Node.js/Express backend, which uses Firebase Auth, Firestore for persistent data, and Realtime Database for live ephemeral state. The user app also subscribes directly to Realtime Database for the live map, bypassing the backend.</desc>
+<rect width="960" height="560" fill="#ffffff"/>
+
+<!-- Top row: User App / Backend / Machine App -->
+<rect x="40" y="60" width="230" height="90" rx="10" fill="#1f2937" />
+<text x="155" y="98" text-anchor="middle" fill="#ffffff" font-size="16" font-family="Helvetica, Arial, sans-serif" font-weight="600">User App</text>
+<text x="155" y="120" text-anchor="middle" fill="#cbd5e1" font-size="12" font-family="Helvetica, Arial, sans-serif">Expo React Native</text>
+
+<rect x="365" y="60" width="230" height="90" rx="10" fill="#0f172a" />
+<text x="480" y="92" text-anchor="middle" fill="#ffffff" font-size="16" font-family="Helvetica, Arial, sans-serif" font-weight="600">Node.js / Express</text>
+<text x="480" y="112" text-anchor="middle" fill="#cbd5e1" font-size="12" font-family="Helvetica, Arial, sans-serif">Backend</text>
+<text x="480" y="130" text-anchor="middle" fill="#cbd5e1" font-size="12" font-family="Helvetica, Arial, sans-serif">Socket.io v4 · Auth verification</text>
+
+<rect x="690" y="60" width="230" height="90" rx="10" fill="#1f2937" />
+<text x="805" y="98" text-anchor="middle" fill="#ffffff" font-size="16" font-family="Helvetica, Arial, sans-serif" font-weight="600">Machine App</text>
+<text x="805" y="120" text-anchor="middle" fill="#cbd5e1" font-size="12" font-family="Helvetica, Arial, sans-serif">Expo RN · Kiosk mode</text>
+
+<!-- Arrows top row -->
+<line x1="270" y1="105" x2="365" y2="105" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="365" y1="105" x2="270" y2="105" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="317" y="95" text-anchor="middle" fill="#334155" font-size="11" font-family="Helvetica, Arial, sans-serif">REST + Socket.io</text>
+
+<line x1="595" y1="105" x2="690" y2="105" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="690" y1="105" x2="595" y2="105" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="642" y="95" text-anchor="middle" fill="#334155" font-size="11" font-family="Helvetica, Arial, sans-serif">Socket.io</text>
+
+<!-- Backend down to Firebase services -->
+<line x1="480" y1="150" x2="480" y2="230" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="480" y="220" text-anchor="middle" fill="#334155" font-size="11" font-family="Helvetica, Arial, sans-serif">Firebase Admin SDK</text>
+
+<!-- Second row: Firebase Auth / Firestore / RTDB -->
+<rect x="180" y="240" width="210" height="80" rx="10" fill="#334155" />
+<text x="285" y="272" text-anchor="middle" fill="#ffffff" font-size="14" font-family="Helvetica, Arial, sans-serif" font-weight="600">Firebase Auth</text>
+<text x="285" y="292" text-anchor="middle" fill="#cbd5e1" font-size="11" font-family="Helvetica, Arial, sans-serif">JWT verification</text>
+
+<rect x="405" y="240" width="210" height="80" rx="10" fill="#334155" />
+<text x="510" y="272" text-anchor="middle" fill="#ffffff" font-size="14" font-family="Helvetica, Arial, sans-serif" font-weight="600">Firestore</text>
+<text x="510" y="292" text-anchor="middle" fill="#cbd5e1" font-size="11" font-family="Helvetica, Arial, sans-serif">Persistent · queryable</text>
+<text x="510" y="308" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="Helvetica, Arial, sans-serif">wallets · ledger · sessions</text>
+
+<rect x="630" y="240" width="210" height="80" rx="10" fill="#334155" />
+<text x="735" y="272" text-anchor="middle" fill="#ffffff" font-size="14" font-family="Helvetica, Arial, sans-serif" font-weight="600">Realtime DB</text>
+<text x="735" y="292" text-anchor="middle" fill="#cbd5e1" font-size="11" font-family="Helvetica, Arial, sans-serif">Ephemeral · live state</text>
+<text x="735" y="308" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="Helvetica, Arial, sans-serif">active sessions · machine status</text>
+
+<!-- Connectors from backend to the three boxes -->
+<line x1="440" y1="230" x2="285" y2="240" stroke="#64748b" stroke-width="1.5"/>
+<line x1="520" y1="230" x2="520" y2="240" stroke="#64748b" stroke-width="1.5"/>
+<line x1="560" y1="230" x2="735" y2="240" stroke="#64748b" stroke-width="1.5"/>
+
+<!-- Direct client subscription bypass -->
+<path d="M 155 150 C 155 400, 600 480, 735 320" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6,5" marker-end="url(#arrow-light)"/>
+<text x="330" y="470" text-anchor="middle" fill="#64748b" font-size="11" font-family="Helvetica, Arial, sans-serif" font-style="italic">Live map: direct RTDB subscription (bypasses backend)</text>
+
+<!-- Legend -->
+<rect x="40" y="500" width="16" height="16" fill="#1f2937"/>
+<text x="62" y="513" fill="#334155" font-size="11" font-family="Helvetica, Arial, sans-serif">Client apps</text>
+<rect x="180" y="500" width="16" height="16" fill="#0f172a"/>
+<text x="202" y="513" fill="#334155" font-size="11" font-family="Helvetica, Arial, sans-serif">Backend service</text>
+<rect x="340" y="500" width="16" height="16" fill="#334155"/>
+<text x="362" y="513" fill="#334155" font-size="11" font-family="Helvetica, Arial, sans-serif">Firebase services</text>
+
+<defs>
+<marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+<path d="M0,0 L8,4 L0,8 Z" fill="#64748b"/>
+</marker>
+<marker id="arrow-light" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+<path d="M0,0 L8,4 L0,8 Z" fill="#94a3b8"/>
+</marker>
+</defs>
+</svg>
